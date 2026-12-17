@@ -1,0 +1,20 @@
+{
+  "source": "Blockchain IQ",
+  "disclaimer": "Market data and analysis, not investment advice.",
+  "terms": "https://www.blockchainiq.co/terms",
+  "count": 12,
+  "data": [
+    {
+      "seriesId": "CPIAUCSL",
+      "label": "CPI inflation (y/y)",
+      "category": "Inflation",
+      "value": 3.4,
+      "unit": "%",
+      "asOf": "2026-08-01",
+      "priorValue": 3.3,
+      "priorAsOf": "2026-07-01",
+      "position": 2,
+      "refreshedAt": "2026-10-02T02:34:12.663+00:00"
+    }
+  ]
+}

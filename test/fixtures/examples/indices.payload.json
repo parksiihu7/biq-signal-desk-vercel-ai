@@ -1,0 +1,15 @@
+{
+  "source": "Blockchain IQ",
+  "disclaimer": "Market data and analysis, not investment advice.",
+  "terms": "https://www.blockchainiq.co/terms",
+  "count": 24,
+  "data": [
+    {
+      "id": "21d4e2c1-b314-4eb6-99a2-99605a6b912c",
+      "slug": "ai-agents",
+      "name": "AI Agents",
+      "description": "AI Agents",
+      "coinCount": 5
+    }
+  ]
+}

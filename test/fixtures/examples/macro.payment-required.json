@@ -1,0 +1,135 @@
+{
+  "x402Version": 2,
+  "error": "Payment required",
+  "resource": {
+    "url": "https://www.blockchainiq.co/api/x402/v1/macro",
+    "description": "US macroeconomic indicators in one call: real GDP growth, CPI inflation, core PCE, unemployment rate, nonfarm payrolls, Fed funds rate, 2-year and 10-year Treasury yields, Japan 10-year yield, WTI crude oil, gold and silver. Each with latest value, prior value and as-of date. Use for the macro backdrop to crypto and risk assets. Sourced from FRED, other official sources and commodity price feeds. JSON, no API key. $0.05 per call. Blockchain IQ.",
+    "mimeType": "application/json",
+    "serviceName": "US Macro Indicators for Crypto",
+    "tags": [
+      "macro",
+      "economy",
+      "inflation",
+      "interest-rates",
+      "commodities"
+    ]
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "50000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "amount": "50000",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "HJF8qQWbgwHM3yzVSnsGDupTaZ2mfpjwwyzUfgqwvZUu",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:137",
+      "amount": "50000",
+      "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    }
+  ],
+  "extensions": {
+    "bazaar": {
+      "info": {
+        "input": {
+          "type": "http",
+          "queryParams": {},
+          "method": "GET"
+        },
+        "output": {
+          "type": "json",
+          "example": {
+            "source": "Blockchain IQ",
+            "disclaimer": "Market data and analysis, not investment advice.",
+            "terms": "https://www.blockchainiq.co/terms",
+            "count": 12,
+            "data": [
+              {
+                "seriesId": "CPIAUCSL",
+                "label": "CPI inflation (y/y)",
+                "category": "Inflation",
+                "value": 3.4,
+                "unit": "%",
+                "asOf": "2026-08-01",
+                "priorValue": 3.3,
+                "priorAsOf": "2026-07-01",
+                "position": 2,
+                "refreshedAt": "2026-10-02T02:34:12.663+00:00"
+              }
+            ]
+          }
+        }
+      },
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "http"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "GET"
+                ]
+              },
+              "queryParams": {
+                "type": "object",
+                "properties": {}
+              }
+            },
+            "required": [
+              "type",
+              "method"
+            ],
+            "additionalProperties": false
+          },
+          "output": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "example": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "input"
+        ]
+      }
+    }
+  }
+}

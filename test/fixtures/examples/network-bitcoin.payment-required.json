@@ -1,0 +1,200 @@
+{
+  "x402Version": 2,
+  "error": "Payment required",
+  "resource": {
+    "url": "https://www.blockchainiq.co/api/x402/v1/network/bitcoin",
+    "description": "One blockchain's activity in one call: latest weekly transactions, active addresses or senders, fees, blocks, value moved and new accounts with 7-day change, ranked tables (busiest tokens, transaction mix) and an analyst's read per metric. Any of 21 chains by slug or symbol, including Bitcoin, Ethereum, Solana, XRP Ledger, Arbitrum, Polygon, Avalanche, BNB, TON, NEAR, Stellar and Tezos. From public blockchain data, refreshed daily. JSON, no API key. $0.03 per call. Blockchain IQ.",
+    "mimeType": "application/json",
+    "serviceName": "Blockchain Network Activity",
+    "tags": [
+      "on-chain",
+      "network-activity",
+      "active-addresses",
+      "transactions",
+      "fees"
+    ]
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "30000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "amount": "30000",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "HJF8qQWbgwHM3yzVSnsGDupTaZ2mfpjwwyzUfgqwvZUu",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:137",
+      "amount": "30000",
+      "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    }
+  ],
+  "extensions": {
+    "bazaar": {
+      "info": {
+        "input": {
+          "type": "http",
+          "queryParams": {},
+          "pathParams": {
+            "chain": "bitcoin"
+          },
+          "method": "GET"
+        },
+        "output": {
+          "type": "json",
+          "example": {
+            "source": "Blockchain IQ",
+            "disclaimer": "Market data and analysis, not investment advice.",
+            "terms": "https://www.blockchainiq.co/terms",
+            "metricCount": 2,
+            "data": {
+              "dashboardSlug": "bitcoin-network",
+              "title": "Bitcoin network",
+              "chain": "btc",
+              "metrics": [
+                {
+                  "panelSlug": "weekly-transactions",
+                  "title": "Transactions per week",
+                  "unit": "count",
+                  "latest": {
+                    "t": "2026-10-01T00:00:00.000Z",
+                    "v": 4612338
+                  },
+                  "prior": {
+                    "t": "2026-09-24T00:00:00.000Z",
+                    "v": 4781414
+                  },
+                  "change7dPct": -3.54
+                },
+                {
+                  "panelSlug": "active-addresses",
+                  "title": "Active addresses",
+                  "unit": "count",
+                  "latest": {
+                    "t": "2026-10-01T00:00:00.000Z",
+                    "v": 702113.2857
+                  },
+                  "prior": {
+                    "t": "2026-09-24T00:00:00.000Z",
+                    "v": 698974.7143
+                  },
+                  "change7dPct": 0.45
+                }
+              ],
+              "rankings": [],
+              "analystReads": {
+                "weekly-transactions": "Weekly transactions have held between 4.5M and 5M since July; no sign of a demand shock either way."
+              },
+              "refreshedAt": "2026-10-09T20:13:21.316Z"
+            }
+          }
+        }
+      },
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "http"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "GET"
+                ]
+              },
+              "queryParams": {
+                "type": "object",
+                "properties": {}
+              },
+              "pathParams": {
+                "type": "object",
+                "properties": {
+                  "chain": {
+                    "type": "string",
+                    "enum": [
+                      "aptos-network",
+                      "arbitrum-network",
+                      "avalanche-network",
+                      "bitcoin-network",
+                      "bnb-network",
+                      "cronos-network",
+                      "ethereum-network",
+                      "fantom-network",
+                      "injective-network",
+                      "mantle-network",
+                      "near-network",
+                      "optimism-network",
+                      "polygon-network",
+                      "provenance-network",
+                      "solana-network",
+                      "stellar-network",
+                      "sui-network",
+                      "tezos-network",
+                      "ton-network",
+                      "tron-network",
+                      "xrp-ledger"
+                    ],
+                    "description": "Network dashboard slug; symbols such as btc, eth, sol, xrp are also accepted"
+                  }
+                },
+                "required": [
+                  "chain"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "method"
+            ],
+            "additionalProperties": false
+          },
+          "output": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "example": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "input"
+        ]
+      },
+      "routeTemplate": "/api/x402/v1/network/:chain"
+    }
+  }
+}

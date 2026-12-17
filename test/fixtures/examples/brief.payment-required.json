@@ -1,0 +1,149 @@
+{
+  "x402Version": 2,
+  "error": "Payment required",
+  "resource": {
+    "url": "https://www.blockchainiq.co/api/x402/v1/brief",
+    "description": "Market brief in one parameter-free call: BTC, ETH, SOL and XRP on Blockchain IQ's own BIQ Price, with 24h, 7d and 30d moves and rank, scheduled macro and crypto events in the next 48 hours, and short risk flags. Use as the opening call of a trading, portfolio or research agent loop. Refreshed every minute. JSON, no API key. $0.01 per call. Blockchain IQ.",
+    "mimeType": "application/json",
+    "serviceName": "Crypto Market Brief for Agents",
+    "tags": [
+      "crypto",
+      "market-brief",
+      "event-risk",
+      "macro",
+      "trading"
+    ]
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "10000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "amount": "10000",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "HJF8qQWbgwHM3yzVSnsGDupTaZ2mfpjwwyzUfgqwvZUu",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:137",
+      "amount": "10000",
+      "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    }
+  ],
+  "extensions": {
+    "bazaar": {
+      "info": {
+        "input": {
+          "type": "http",
+          "queryParams": {},
+          "method": "GET"
+        },
+        "output": {
+          "type": "json",
+          "example": {
+            "source": "Blockchain IQ",
+            "disclaimer": "Market data and analysis, not investment advice.",
+            "terms": "https://www.blockchainiq.co/terms",
+            "flagCount": 1,
+            "eventCount": 1,
+            "data": {
+              "asOf": "2026-10-10T07:10:24.000Z",
+              "coins": [
+                {
+                  "coinId": "bitcoin",
+                  "symbol": "btc",
+                  "price": 82655,
+                  "change24h": 0.21,
+                  "change7d": -4.1,
+                  "change30d": -8.7,
+                  "marketCapRank": 1,
+                  "priceSource": "biq"
+                }
+              ],
+              "events": [
+                {
+                  "date": "2026-10-10",
+                  "time": "08:30",
+                  "title": "Producer Price Index (PPI)",
+                  "category": "Macro",
+                  "importance": 3
+                }
+              ],
+              "flags": [
+                "1 high-importance event in the next 48h: Producer Price Index (PPI) (2026-10-10 08:30 ET)"
+              ]
+            }
+          }
+        }
+      },
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "http"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "GET"
+                ]
+              },
+              "queryParams": {
+                "type": "object",
+                "properties": {}
+              }
+            },
+            "required": [
+              "type",
+              "method"
+            ],
+            "additionalProperties": false
+          },
+          "output": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "example": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "input"
+        ]
+      }
+    }
+  }
+}

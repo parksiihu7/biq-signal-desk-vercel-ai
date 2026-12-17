@@ -1,0 +1,161 @@
+{
+  "x402Version": 2,
+  "error": "Payment required",
+  "resource": {
+    "url": "https://www.blockchainiq.co/api/x402/v1/event-risk",
+    "description": "Scheduled market-moving events for the next 7 days by default (?days= up to 90): US data releases with release times (CPI, jobs, GDP, PCE, PPI), FOMC, ECB and Bank of Japan decisions, Treasury auctions and dated crypto and regulatory milestones, each with importance 1-3 and official source. Use before any trade or scheduled action to know what is on the calendar. From official schedules, refreshed daily. JSON, no API key. $0.05 per call. Blockchain IQ.",
+    "mimeType": "application/json",
+    "serviceName": "Event Risk - Next 7 Days",
+    "tags": [
+      "calendar",
+      "fomc",
+      "cpi",
+      "event-risk",
+      "macro"
+    ]
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "50000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "amount": "50000",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "HJF8qQWbgwHM3yzVSnsGDupTaZ2mfpjwwyzUfgqwvZUu",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:137",
+      "amount": "50000",
+      "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    }
+  ],
+  "extensions": {
+    "bazaar": {
+      "info": {
+        "input": {
+          "type": "http",
+          "queryParams": {
+            "days": 7,
+            "minImportance": 2
+          },
+          "method": "GET"
+        },
+        "output": {
+          "type": "json",
+          "example": {
+            "source": "Blockchain IQ",
+            "disclaimer": "Market data and analysis, not investment advice.",
+            "terms": "https://www.blockchainiq.co/terms",
+            "count": 1,
+            "data": {
+              "from": "2026-10-10",
+              "days": 7,
+              "events": [
+                {
+                  "id": "fred:10:2026-10-14",
+                  "date": "2026-10-14",
+                  "time": "08:30",
+                  "category": "Macro",
+                  "region": "US",
+                  "title": "Consumer Price Index (CPI)",
+                  "importance": 3,
+                  "firm": true,
+                  "source": "FRED",
+                  "sourceUrl": "https://fred.stlouisfed.org/releases/calendar"
+                }
+              ],
+              "highImportance": 1
+            }
+          }
+        }
+      },
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "http"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "GET"
+                ]
+              },
+              "queryParams": {
+                "type": "object",
+                "properties": {
+                  "days": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 90,
+                    "default": 7,
+                    "description": "Window length in days"
+                  },
+                  "minImportance": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "default": 1,
+                    "description": "Lowest importance to include"
+                  }
+                }
+              }
+            },
+            "required": [
+              "type",
+              "method"
+            ],
+            "additionalProperties": false
+          },
+          "output": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "example": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "input"
+        ]
+      }
+    }
+  }
+}

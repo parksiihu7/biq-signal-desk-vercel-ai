@@ -1,0 +1,52 @@
+{
+  "name": "biq-signal-desk",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Vercel AI SDK agent that buys Blockchain IQ x402 data under a budget and turns it into an evidence-backed crypto briefing.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.10"
+  },
+  "keywords": [
+    "x402",
+    "vercel-ai-sdk",
+    "ai-agent",
+    "blockchain-iq",
+    "usdc",
+    "base",
+    "tool-calling"
+  ],
+  "scripts": {
+    "biq": "tsx src/cli.ts",
+    "doctor": "tsx src/cli.ts doctor",
+    "demo:free": "tsx src/cli.ts free",
+    "demo:quote": "tsx src/cli.ts quote /brief",
+    "demo:paid": "tsx src/cli.ts call /brief --yes",
+    "demo:simulate": "tsx scripts/demo-from-fixtures.ts",
+    "brief": "tsx src/cli.ts brief --yes",
+    "brief:local": "tsx src/cli.ts brief --yes --local",
+    "test": "vitest run",
+    "test:unit": "vitest run test/unit",
+    "test:live": "vitest run test/live",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "fixtures:refresh": "node scripts/refresh-fixtures.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^4.0.138",
+    "@x402/core": "^2.34.0",
+    "@x402/evm": "^2.34.0",
+    "@x402/fetch": "^2.34.0",
+    "ai": "^7.1.10",
+    "dotenv": "^18.0.10",
+    "viem": "^2.58.14",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

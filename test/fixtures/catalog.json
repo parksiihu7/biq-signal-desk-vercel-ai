@@ -1,0 +1,884 @@
+{
+  "source": "Blockchain IQ",
+  "disclaimer": "Market data and analysis, not investment advice.",
+  "terms": "https://www.blockchainiq.co/terms",
+  "featuredItem": null,
+  "x402Version": 2,
+  "network": "eip155:8453",
+  "networkName": "base",
+  "asset": "USDC",
+  "paymentRails": [
+    {
+      "network": "eip155:8453",
+      "networkName": "base",
+      "asset": "USDC",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e"
+    },
+    {
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "networkName": "solana",
+      "asset": "USDC",
+      "assetAddress": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "HJF8qQWbgwHM3yzVSnsGDupTaZ2mfpjwwyzUfgqwvZUu"
+    },
+    {
+      "network": "eip155:137",
+      "networkName": "polygon",
+      "asset": "USDC",
+      "assetAddress": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e"
+    }
+  ],
+  "priceClasses": {
+    "P2": "$0.02",
+    "P3": "$0.01",
+    "P4": "$0.25",
+    "P5": "$0.05",
+    "P6": "$0.03",
+    "P7": "$0.10",
+    "P8": "$0.50",
+    "P9": "$2.00",
+    "P10": "$0.15",
+    "P11": "$15.00",
+    "P12": "$19.00",
+    "P13": "$49.00",
+    "P14": "$99.00",
+    "P15": "$25.00",
+    "P16": "$250.00",
+    "P17": "$490.00",
+    "P18": "$990.00",
+    "P19": "$29.00",
+    "P20": "$10.00",
+    "P21": "$5.00",
+    "P22": "$129.00"
+  },
+  "howToPay": "Call a paid resource; on HTTP 402, pay the amount in the PAYMENT-REQUIRED header with an x402 client (e.g. x402-fetch) and retry.",
+  "data": [
+    {
+      "id": "catalog",
+      "method": "GET",
+      "path": "/api/x402/v1",
+      "priceClass": "free",
+      "price": "free",
+      "title": "Catalog",
+      "description": "This resource list, prices, and price classes.",
+      "returns": "A list of resources, each with id, method, path, price class, price, title, description, what it returns, parameters and an example response"
+    },
+    {
+      "id": "sample",
+      "method": "GET",
+      "path": "/api/x402/v1/sample",
+      "priceClass": "free",
+      "price": "free",
+      "title": "Free sample",
+      "description": "Bitcoin's network activity, unpaid — transactions, active addresses and fees in BTC for its latest single day, from AWS Public Blockchain Data — to test the integration before paying.",
+      "returns": "{ chain, dashboardSlug, title, asOf, transactions, activeAddresses, fees, refreshedAt } (plus a top-level note and credit): each metric is { value, unit, basis } for the one UTC day asOf (fees in BTC). A 503 means the figures are missing or more than 3 days old."
+    },
+    {
+      "id": "free-dashboards",
+      "method": "GET",
+      "path": "/api/x402/v1/free/dashboards",
+      "priceClass": "free",
+      "price": "free",
+      "title": "Free dashboards",
+      "description": "Free, no payment: the Blockchain IQ analytics dashboards given away to everyone (US government public data and our own chain reads), each with its source line and the path of its panels.",
+      "returns": "A list of { slug, title, blurb, attribution, path, url } (plus a top-level count)"
+    },
+    {
+      "id": "free-dashboard",
+      "method": "GET",
+      "path": "/api/x402/v1/free/dashboards/{slug}",
+      "priceClass": "free",
+      "price": "free",
+      "title": "Free dashboard",
+      "description": "Free, no payment: every panel of one free dashboard (for example macro-and-rates, the Fed, Treasury and labor-market backdrop) as time series or ranked tables with the analyst's read of each chart. The free dashboards are listed at /api/x402/v1/free/dashboards.",
+      "returns": "{ dashboard, panels } (plus a top-level panelCount): dashboard has slug, title, blurb, free and attribution; each panel has panelSlug, title, subtitle, kind, data (series or bars, with a unit), sourceView, refreshedAt and analyst_read (text, or null)",
+      "params": {
+        "slug": "free dashboard slug, e.g. 'macro-and-rates'"
+      }
+    },
+    {
+      "id": "macro",
+      "method": "GET",
+      "path": "/api/x402/v1/macro",
+      "priceClass": "P5",
+      "price": "$0.05",
+      "title": "US macro indicators",
+      "description": "US growth, inflation, employment and interest-rate indicators from FRED and other official sources, plus WTI crude oil, gold and silver prices.",
+      "returns": "A list of indicators, each with seriesId, label, category, value, unit, asOf, priorValue, priorAsOf, position, refreshedAt (plus a top-level count)"
+    },
+    {
+      "id": "calendar",
+      "method": "GET",
+      "path": "/api/x402/v1/calendar",
+      "priceClass": "P6",
+      "price": "$0.03",
+      "title": "Economic and crypto calendar",
+      "description": "The next 90 days of market-moving events: US data releases (CPI, jobs, GDP, PCE, PPI, retail sales and more) with their release times, FOMC, ECB and Bank of Japan rate decisions, US Treasury coupon auctions, and curated crypto and regulatory milestones. From official schedules, refreshed daily.",
+      "returns": "A list of events, each with id, date, time (US Eastern, HH:MM or null), category (Macro, Monetary, Treasury, Regulatory, Crypto), region, title, detail, importance (1-3), firm, source, sourceUrl, updatedAt (plus a top-level count)"
+    },
+    {
+      "id": "indices",
+      "method": "GET",
+      "path": "/api/x402/v1/indices",
+      "priceClass": "P6",
+      "price": "$0.03",
+      "title": "Indices list",
+      "description": "Every Blockchain IQ curated index, with its coin count.",
+      "returns": "{ id, slug, name, description, coinCount }[] (plus a top-level count)"
+    },
+    {
+      "id": "dashboard",
+      "method": "GET",
+      "path": "/api/x402/v1/dashboards/{slug}",
+      "priceClass": "P4",
+      "price": "$0.25",
+      "title": "Analytics dashboard",
+      "description": "One dashboard, every panel: any of the 21 blockchain network dashboards ($0.25) or defi-lending-rates ($0.10, Aave v3 and Morpho lending rates read from the contracts) or lending-liquidation-risk ($0.05, Morpho Blue liquidation distances on Base) or lienfi-tax-liens ($0.25, tokenized US property tax liens on Base, read from the contracts). Each panel is a time series or table with our analyst's read of that chart. Price history panels are not included: each dashboard's price chart is market data we do not resell. One chart alone is the dashboard-panel resource; every network dashboard at once is dashboard-section.",
+      "returns": "{ dashboard, panels } (plus a top-level panelCount): dashboard has slug, title, blurb, tier, live; each panel has panelSlug, title, subtitle, kind, data (series or bars, with a unit), sourceView, refreshedAt and analyst_read (text, or null)",
+      "params": {
+        "slug": "dashboard slug, e.g. 'bitcoin-network'"
+      }
+    },
+    {
+      "id": "dashboard-panel",
+      "method": "GET",
+      "path": "/api/x402/v1/dashboards/{slug}/{panel}",
+      "priceClass": "P6",
+      "price": "$0.03",
+      "title": "Analytics chart",
+      "description": "One chart from a blockchain network dashboard, with our analyst's read of it. The price panel is not sold (404, no payment asked). An unknown panel slug returns 404 with the dashboard's panel list, and is not charged.",
+      "returns": "{ dashboard, panel }: dashboard has slug, title, blurb, tier, live; panel has panelSlug, title, subtitle, kind, data (series or bars, with a unit), sourceView, refreshedAt and analyst_read (text, or null)",
+      "params": {
+        "slug": "dashboard slug, e.g. 'bitcoin-network'",
+        "panel": "panel slug, e.g. 'active-addresses'"
+      }
+    },
+    {
+      "id": "dashboard-section",
+      "method": "GET",
+      "path": "/api/x402/v1/sections/{section}",
+      "priceClass": "P8",
+      "price": "$0.50",
+      "title": "Analytics section bundle",
+      "description": "Every blockchain network dashboard sold through the API in a single call (section 'networks', 21 chains, one dashboard each), with every activity panel and its analyst read. Price history panels are not included: each dashboard's price chart is market data we do not resell. The 'markets' section is not sold through the API.",
+      "returns": "{ section, dashboards } (plus top-level dashboardCount and panelCount): section has key, label, blurb; each dashboards entry is { dashboard, panels } exactly as the single-dashboard resource returns it",
+      "params": {
+        "section": "'networks'"
+      }
+    },
+    {
+      "id": "brief",
+      "method": "GET",
+      "path": "/api/x402/v1/brief",
+      "priceClass": "P3",
+      "price": "$0.01",
+      "title": "Market brief",
+      "description": "The opening call of a trading-agent loop, parameter-free: BTC, ETH, SOL and XRP with price, 24h/7d/30d moves and rank, scheduled events in the next 48 hours, and short risk flags derived from those figures. Whole-market figures (total cap, volume, dominance) are not included.",
+      "returns": "{ asOf, coins, events, flags } (plus top-level flagCount and eventCount): coins are { coinId, symbol, price, change24h, change7d, change30d, marketCapRank, priceSource }, every figure Blockchain IQ's own: price is BIQ Price, the moves are BIQ Price against BIQ Price 24 hours, 7 days and 30 days earlier, and marketCapRank is the rank by BIQ Market Cap; a figure we do not have yet is null. priceSource is always \"biq\". events have date, time (ET), title, category, importance; flags are short strings"
+    },
+    {
+      "id": "brief-pro",
+      "method": "GET",
+      "path": "/api/x402/v1/brief-pro",
+      "priceClass": "P8",
+      "price": "$0.50",
+      "title": "Brief Pro",
+      "description": "Parameter-free premium brief in one call: the market brief (BTC, ETH, SOL, XRP on BIQ Price, 48h events, flags), the next 7 days of importance 2-3 scheduled events, the top 10 coins by Blockchain IQ's own total score (rank, total 0-100, tier), and the analyst's macro regime rating (0 risk-off to 1 risk-on) with notes. Scores only, no raw provider series. A 503 means a part is unavailable; you were not charged.",
+      "returns": "{ builtAt, brief, eventRisk, topScored, macro } (plus top-level coinCount and eventCount): brief is the brief resource's data; eventRisk is the event-risk data for 7 days, minImportance 2; topScored is { snapshotDate, refreshedAt, stale, coins: { scoreRank, symbol, coinId, name, total, tier } }; macro is { refreshedAt, ageHours, stale, available, rating, notes }"
+    },
+    {
+      "id": "event-risk",
+      "method": "GET",
+      "path": "/api/x402/v1/event-risk",
+      "priceClass": "P5",
+      "price": "$0.05",
+      "title": "Event risk",
+      "description": "Scheduled market-moving events for the next N days (default 7, up to 90): US data releases with release times, FOMC/ECB/BoJ decisions, Treasury auctions and dated crypto and regulatory milestones, each with importance 1-3 and its official source. Parameter-free by default; ?days= and ?minImportance= narrow it. The cheapest way to know what is on the calendar before acting.",
+      "returns": "{ from, days, events, highImportance } (plus a top-level count): events have id, date, time (US Eastern HH:MM or null), category (Macro, Monetary, Treasury, Regulatory, Crypto), region, title, importance (1-3), firm, source, sourceUrl",
+      "params": {
+        "days": "1-90, default 7",
+        "minImportance": "1, 2 or 3 (default 1 = everything)"
+      }
+    },
+    {
+      "id": "network",
+      "method": "GET",
+      "path": "/api/x402/v1/network/{chain}",
+      "priceClass": "P6",
+      "price": "$0.03",
+      "title": "Network activity",
+      "description": "One blockchain's activity in one call: the latest weekly value and 7-day change for every metric on its dashboard (transactions, active addresses or senders, fees, blocks, value moved, new accounts and more, varying by chain) plus ranked tables (busiest tokens, transaction mix) and the analyst's read per metric. No price metric. Any of 21 chains, by dashboard slug or symbol.",
+      "returns": "{ dashboardSlug, title, chain, metrics, rankings, analystReads, refreshedAt } (plus a top-level metricCount): metrics are { panelSlug, title, unit, latest { t, v }, prior { t, v }, change7dPct }; rankings are { panelSlug, title, top [{ label, value }] }; analystReads is keyed by panelSlug",
+      "params": {
+        "chain": "Dashboard slug (bitcoin-network, xrp-ledger, ...) or symbol (btc, eth, sol, xrp, ...)"
+      }
+    },
+    {
+      "id": "networks",
+      "method": "GET",
+      "path": "/api/x402/v1/networks",
+      "priceClass": "P7",
+      "price": "$0.10",
+      "title": "All networks",
+      "description": "Parameter-free: the activity snapshot for all 21 chains sold through the API (Bitcoin, Ethereum, Solana, XRP Ledger, Arbitrum, Polygon, Avalanche, BNB, TON, NEAR, Stellar, Tezos, Aptos, Provenance) in one call, each exactly as the single-network resource returns it.",
+      "returns": "A list of network objects (see the network resource) plus a top-level count"
+    },
+    {
+      "id": "oracle-price",
+      "method": "GET",
+      "path": "/api/x402/v1/oracle/price/{symbol}",
+      "priceClass": "P6",
+      "price": "$0.03",
+      "title": "BIQ Signed Oracle price",
+      "description": "One BIQ Price on Base as a report signed by Blockchain IQ with EIP-712. A smart contract checks the signature against the BIQVerifier contract and can then rely on the value. The verifier is on Base mainnet. A value that fails our pre-signing checks (stale, unpriced, thin support) is never signed and never charged.",
+      "returns": "{ feed, symbol, priceUsd, network, chainId, verifier, signer, report { feedId, value, decimals, observedAt, expiresAt, metaHash }, signature, meta, check { decision, concerns, review }, howToVerify, digest, pq { scheme, digest, context, signatures[{ alg, keyId, signature }] } | null }: value is priceUsd scaled by 10^decimals; value, observedAt and expiresAt are decimal strings; pq holds ML-DSA-65 and SLH-DSA-SHA2-128f post-quantum co-signatures over digest (public keys free at /api/x402/v1/oracle/keys; every report listed free at /api/x402/v1/oracle/log/{YYYY-MM-DD})",
+      "params": {
+        "symbol": "Token symbol on Base, for example cbBTC or WETH"
+      }
+    },
+    {
+      "id": "oracle-keys",
+      "method": "GET",
+      "path": "/api/x402/v1/oracle/keys",
+      "priceClass": "free",
+      "price": "free",
+      "title": "BIQ Signed Oracle public keys",
+      "description": "Free. The keys a buyer needs to check a BIQ Signed Oracle report: the ECDSA signer and BIQVerifier address, and the ML-DSA-65 and SLH-DSA post-quantum public keys.",
+      "returns": "{ scheme, network, chainId, verifier, ecdsa { alg, signer }, postQuantum { scheme, keys[{ alg, keyId, publicKey }], contexts } }"
+    },
+    {
+      "id": "oracle-log",
+      "method": "GET",
+      "path": "/api/x402/v1/oracle/log/{day}",
+      "priceClass": "free",
+      "price": "free",
+      "title": "BIQ Signed Oracle daily log",
+      "description": "Free. Every report Blockchain IQ signed on one UTC day, with a post-quantum signed root over their digests, so anyone can check what was and was not signed.",
+      "returns": "{ day, complete, count, reports[{ digest, feed, value, decimals, observedAt, issuedAt }], root, rootSignatures }",
+      "params": {
+        "day": "UTC day, YYYY-MM-DD, today or earlier"
+      }
+    },
+    {
+      "id": "stablecoins",
+      "method": "GET",
+      "path": "/api/x402/v1/stablecoins",
+      "priceClass": "P2",
+      "price": "$0.02",
+      "title": "Circle USDC and EURC snapshot",
+      "description": "Parameter-free: Circle's USDC on Ethereum, Base and Arbitrum and EURC on Ethereum and Base in one call, from our own reads of the token contracts: total supply, 1/7/30-day supply change, 7-day net issuance by verified minter class (CCTP V1, CCTP V2, Gateway, other), mint and burn counts, the paused flag, the implementation and last upgrade, the control-role holders, the blacklist count and 30-day blacklist changes, and the last control event. Never sold when the newest complete day is more than 36 hours old (503, not charged).",
+      "returns": "A list of { chain, token, contract, asOfDay, asOfBlock, asOfTime, totalSupply, supplyChange { d1, d7, d30 }, netIssuance7d { cctpV1, cctpV2, gateway, unlabelled }, completeDays7d, mints7d, burns7d, paused, implementation, lastUpgradeAt, roles, blacklist { current, complete, adds30d, removes30d }, lastControlEvent, historyFrom, openGaps, refreshedAt } (plus top-level count and classes). Amounts are token units: USDC in dollars, EURC in euros. A 503 means the data is more than 36 hours old or missing; you were not charged."
+    },
+    {
+      "id": "stablecoin-events",
+      "method": "GET",
+      "path": "/api/x402/v1/stablecoins/events",
+      "priceClass": "P2",
+      "price": "$0.02",
+      "title": "Circle USDC and EURC control events",
+      "description": "Every control event Circle's USDC and EURC contracts emitted since a date (default 30 days, at most 90 back per call), newest first, 500 a page with a cursor: blacklistings and reversals, pauses, minter allowances and removals, control-role changes and proxy upgrades, each with block, time, transaction and the address concerned. Filter by chain, token and type. Complete days only; a day not yet complete is listed in gaps.",
+      "returns": "{ since, until, filters, events, nextCursor, gaps } (plus top-level count and gapCount): events are { chain, token, type, event, block, logIndex, time, day, tx, blockHash, subject, previous, allowance }; gaps are { chain, token, day, reason, attempts, firstSeenAt }. Pass nextCursor back as ?cursor= with the same filters for the next page (each page is one paid call).",
+      "params": {
+        "since": "YYYY-MM-DD, default 30 days ago, at most 90 days ago",
+        "chain": "optional: ethereum, base, arbitrum",
+        "token": "optional: USDC, EURC",
+        "type": "optional: blacklist, pause, minter, role, upgrade",
+        "cursor": "optional: the nextCursor of the previous page"
+      }
+    },
+    {
+      "id": "stablecoin-history",
+      "method": "GET",
+      "path": "/api/x402/v1/stablecoins/history",
+      "priceClass": "P2",
+      "price": "$0.02",
+      "title": "Circle USDC and EURC daily history",
+      "description": "Daily history for one Circle token-chain (default Ethereum USDC, 30 days, up to 365): end-of-day total supply, supply change, mints, burns and their counts, net issuance by verified minter class (CCTP V1, CCTP V2, Gateway, other), control events and blacklist changes. Every day reconciles exactly (supply change = mints - burns). Complete days only: a day with an open gap is left out and listed in gaps, never shown as zero.",
+      "returns": "{ chain, token, contract, from, to, requestedDays, days, gaps } (plus top-level count, gapCount and classes): days are { day, endBlock, totalSupply, supplyChange, mints, burns, mintEvents, burnEvents, netIssuance { cctpV1, cctpV2, gateway, unlabelled }, controlEvents, blacklistAdds, blacklistRemoves, paused }, oldest first",
+      "params": {
+        "chain": "ethereum, base, arbitrum (default ethereum)",
+        "token": "USDC, EURC (default USDC; EURC on ethereum and base only)",
+        "days": "1-365, default 30"
+      }
+    },
+    {
+      "id": "market-cap",
+      "method": "GET",
+      "path": "/api/x402/v1/market-cap",
+      "priceClass": "P2",
+      "price": "$0.02",
+      "title": "BIQ Market Cap",
+      "description": "Parameter-free: BIQ Market Cap in one call. For each covered coin (BTC, ETH, XRP, SOL and more), Blockchain IQ's own price, the circulating and total supply our own daily job read from the coin's chain or token contract, and the market cap they give, largest first, with how each supply was counted and the block it was read at. Dated by day; never sold when the read is more than two days old.",
+      "returns": "{ day, coinCount, totalMarketCapUsd, methodology, coins } (plus a top-level count): coins are { rank, coinId, symbol, priceUsd, priceGrade, priceAt, circulating, total, nonCirculating, marketCapUsd, method, refKind, refValue }, largest market cap first; an unknown figure is null, never zero. A missing or stale read answers 503 without charging you."
+    },
+    {
+      "id": "x402-market",
+      "method": "GET",
+      "path": "/api/x402/v1/x402-market",
+      "priceClass": "P2",
+      "price": "$0.02",
+      "title": "x402 seller roster",
+      "description": "Parameter-free: the Blockchain IQ x402 Conformance Index in one call. The top 1,000 x402 sellers (a payTo wallet on one network) ranked by an A to F conformance grade from our own daily unpaid probe of the endpoints listed in public directories: valid HTTP 402, x402 v2, payment terms, schema, 7-day uptime, price range and 30-day payer and call counts, with the method and the sources. The grade says how a listed endpoint answered the x402 handshake on the probe day, not how good the seller is. Never sold when the probe is more than 48 hours old (503, not charged). The lists it is built from are public; the dated cross-source roll-up and the grades are ours. The free page /x402/index and /api/x402/index.json carry the same index.",
+      "returns": "{ asOf, lastProbeAt, summary, methodology, attribution, sellers } (plus a top-level count): sellers are { rank, payTo, network, asset, scheme, grade, score, resources, hosts, hostnames, serviceNames, uptime7d, firstSeenDay, lastSeenAt, minPriceUsd, maxPriceUsd, l30Payers, l30Calls, sampleResource }, best first; summary has the day's totals and the share of probed resources that returned a valid 402, spoke x402 v2 and carried a schema. scheme and sampleResource are null until the roll-up carries them. A 503 means the roster is missing or its probe is more than 48 hours old; you were not charged."
+    },
+    {
+      "id": "x402-seller-history",
+      "method": "GET",
+      "path": "/api/x402/v1/x402-seller-history",
+      "priceClass": "P5",
+      "price": "$0.05",
+      "title": "x402 seller history",
+      "description": "One x402 seller wallet's daily record in the Blockchain IQ Conformance Index: per day its score (0-100), grade (A-F), rank among mainnet sellers, listed and probed resources, valid-402 share and seven-day uptime, up to 90 days (default 30), with the grade changes and the best and worst score. From our own daily unpaid probe; the same index is free on /x402/index.",
+      "returns": "{ payTo, network, isTestnet, requestedDays, from, to, firstSeenDay, days, summary, methodology, attribution } (plus a top-level count): days are { day, rank, grade, score, resources, probed, valid402Share, uptime7d, v2, hosts }; summary is { daysReturned, latest, bestScore, worstScore, gradeChanges }. An unknown wallet answers 404 and a stale roster 503, both without charging you.",
+      "params": {
+        "payTo": "required: the seller wallet (0x address, or a Solana address)",
+        "network": "CAIP-2 network, default eip155:8453 (Base)",
+        "days": "1-90, default 30"
+      }
+    },
+    {
+      "id": "agent-trust",
+      "method": "GET",
+      "path": "/api/x402/v1/agent-trust",
+      "priceClass": "P20",
+      "price": "$10.00",
+      "title": "Agent Trust Score (ACP)",
+      "description": "One Virtuals ACP agent wallet scored 0-100 with a verdict (TRUSTED, WATCH, AVOID or INSUFFICIENT HISTORY) from Blockchain IQ's own chain tracker of every ERC-8183 ACP job on Base, Robinhood Chain, Arc and Solana plus the legacy ACP contracts: jobs as seller and buyer, completion, rejection and expiry rates, USDC paid, distinct counterparties, delivery time, gaming checks (one-buyer concentration, circular trading, sub-cent padding, bursts), live wallet facts and a Chainalysis sanctions screen. Free demo for one wallet at /api/x402/v1/agent-trust/demo.",
+      "returns": "{ wallet, role, score, verdict, flags, components, seller, buyer, jobs_by_chain, legacy_acp, wallet_facts, data, disclaimer }. A malformed wallet answers 400 before payment; a failed read answers 503 and you are not charged.",
+      "params": {
+        "wallet": "required: the ACP agent's 0x wallet address"
+      }
+    },
+    {
+      "id": "agent-trust-demo",
+      "method": "GET",
+      "path": "/api/x402/v1/agent-trust/demo",
+      "priceClass": "free",
+      "price": "free",
+      "title": "Agent Trust Score demo",
+      "description": "Free: the full Agent Trust Score output for one fixed ACP wallet, so you can see exactly what the $10 resource returns before paying.",
+      "returns": "The same object as agent-trust, plus demo: true"
+    },
+    {
+      "id": "ria-snapshot",
+      "method": "GET",
+      "path": "/api/x402/v1/ria/snapshot",
+      "priceClass": "P14",
+      "price": "$99.00",
+      "title": "RIA Database: full monthly snapshot",
+      "description": "Every SEC-registered investment adviser (about 17,000 firms) as one CSV: firm and legal name, address, phone, website, regulatory assets under management, accounts, employees, individual and high-net-worth client counts, the Chief Compliance Officer and regulatory contact names from Form ADV, a crypto flag from each firm's 2026 brochure, and a link to its SEC record. Refreshed monthly. No email addresses. Returns a download link valid for 7 days.",
+      "returns": "{ snapshotMonth, firms, expiresAt, url, format, note, source }. A failed read answers 503 and you are not charged."
+    },
+    {
+      "id": "ria-firms",
+      "method": "GET",
+      "path": "/api/x402/v1/ria/firms",
+      "priceClass": "P21",
+      "price": "$5.00",
+      "title": "RIA Database: filtered list",
+      "description": "Up to 1,000 SEC-registered investment advisers filtered by state, regulatory assets (aum_min, aum_max in U.S. dollars), crypto flag and whether they serve individual clients, largest first. Same fields as the snapshot. At least one filter is required.",
+      "returns": "{ snapshotMonth, filters, count, firms[], note, source }. A malformed query answers 400 before payment; a failed read answers 503 and you are not charged.",
+      "params": {
+        "state": "two-letter U.S. state code",
+        "aum_min": "minimum regulatory AUM, U.S. dollars",
+        "aum_max": "maximum regulatory AUM, U.S. dollars",
+        "crypto": "true or false",
+        "serves_individuals": "true or false",
+        "limit": "1 to 1,000 (default 1,000)"
+      }
+    },
+    {
+      "id": "ria-firm",
+      "method": "GET",
+      "path": "/api/x402/v1/ria/firm",
+      "priceClass": "P4",
+      "price": "$0.25",
+      "title": "RIA Database: one firm",
+      "description": "One SEC-registered investment adviser by CRD number, or up to 10 matches by firm name: the same fields as the snapshot.",
+      "returns": "{ snapshotMonth, matches[], note, source }. A malformed query answers 400 before payment; a failed read answers 503 and you are not charged.",
+      "params": {
+        "crd": "the firm's CRD number",
+        "name": "part of the firm's name (if no crd)"
+      }
+    },
+    {
+      "id": "repo-loans-latest",
+      "method": "GET",
+      "path": "/api/x402/v1/repo-loans/latest",
+      "priceClass": "P15",
+      "price": "$25.00",
+      "title": "Repo Loans Database: latest month",
+      "description": "Every crypto-linked repo collateral holding of U.S. money market funds in the newest SEC month: counterparty, collateral issuer and CUSIP, value, principal, number of funds and repos, with the month's total. Issuers that only sound like crypto are excluded.",
+      "returns": "{ reportDate, rows, totalValueUsd, holdings[], note, source }. A failed read answers 503 and you are not charged."
+    },
+    {
+      "id": "repo-loans-history",
+      "method": "GET",
+      "path": "/api/x402/v1/repo-loans/history",
+      "priceClass": "P8",
+      "price": "$0.50",
+      "title": "Repo Loans Database: one counterparty or issuer",
+      "description": "Monthly history since November 2023 of crypto-linked money-fund repo collateral for one repo counterparty (firm) or one collateral issuer, matched by part of the name.",
+      "returns": "{ filter, months, history[], note, source }. A malformed query answers 400 before payment; a failed read answers 503 and you are not charged.",
+      "params": {
+        "firm": "part of the repo counterparty's name",
+        "issuer": "part of the collateral issuer's name (instead of firm)"
+      }
+    },
+    {
+      "id": "bitcoin-history",
+      "method": "GET",
+      "path": "/api/x402/v1/node-history/bitcoin",
+      "priceClass": "P14",
+      "price": "$99.00",
+      "title": "Bitcoin full daily history",
+      "description": "Parameter-free: the full Bitcoin daily chain history in one call, every complete UTC day since 2009-01-03, oldest first. Blockchain IQ's own Bitcoin Core full node, counted block by block. Columns: day, blocks, tx_count, coinbase_txs, fees_btc, output_btc, avg_inputs, avg_outputs, inputs_total, outputs_total, vbytes, block_bytes, weight, difficulty, segwit_txs, subsidy_btc, utxo_increase, first_height, last_height. Never sold when the newest complete day ended more than 72 hours ago (503, not charged).",
+      "returns": "{ chain, from, to, days, columns[], rows[][], source } (plus top-level count and note): each row is one day, values in the order of columns. With delivery=link: the same without rows, plus format, url (a 7-day CSV download link), expiresAt and bytes",
+      "params": {
+        "delivery": "link: a 7-day CSV download link instead of the rows inline (optional)"
+      }
+    },
+    {
+      "id": "dogecoin-history",
+      "method": "GET",
+      "path": "/api/x402/v1/node-history/dogecoin",
+      "priceClass": "P14",
+      "price": "$99.00",
+      "title": "Dogecoin full daily history",
+      "description": "Parameter-free: the full Dogecoin daily chain history in one call, every complete UTC day since 2013-12-08, oldest first. Blockchain IQ's own Dogecoin Core full node, counted block by block. Columns: day, blocks, block_bytes, tx_count, fees_doge, output_doge, inputs, outputs, difficulty, difficulty_max, inputs_non_coinbase, output_non_coinbase, subsidy, first_height, last_height. Never sold when the newest complete day ended more than 72 hours ago (503, not charged).",
+      "returns": "{ chain, from, to, days, columns[], rows[][], source } (plus top-level count and note): each row is one day, values in the order of columns. With delivery=link: the same without rows, plus format, url (a 7-day CSV download link), expiresAt and bytes",
+      "params": {
+        "delivery": "link: a 7-day CSV download link instead of the rows inline (optional)"
+      }
+    },
+    {
+      "id": "litecoin-history",
+      "method": "GET",
+      "path": "/api/x402/v1/node-history/litecoin",
+      "priceClass": "P14",
+      "price": "$99.00",
+      "title": "Litecoin full daily history",
+      "description": "Parameter-free: the full Litecoin daily chain history in one call, every complete UTC day since 2011-10-08, oldest first. Blockchain IQ's own Litecoin Core full node, counted block by block, MWEB columns included. Columns: day, blocks, block_bytes, tx_count, fees_ltc, output_ltc, inputs, outputs, difficulty, difficulty_max, inputs_non_coinbase, output_non_coinbase, subsidy, first_height, last_height, mweb_blocks, mweb_inputs, mweb_outputs, mweb_kernels, hogex_inputs, mweb_pegout_outputs, mweb_pegout_ltc, mweb_pegged_ltc_end. Never sold when the newest complete day ended more than 72 hours ago (503, not charged).",
+      "returns": "{ chain, from, to, days, columns[], rows[][], source } (plus top-level count and note): each row is one day, values in the order of columns. With delivery=link: the same without rows, plus format, url (a 7-day CSV download link), expiresAt and bytes",
+      "params": {
+        "delivery": "link: a 7-day CSV download link instead of the rows inline (optional)"
+      }
+    },
+    {
+      "id": "monero-history",
+      "method": "GET",
+      "path": "/api/x402/v1/node-history/monero",
+      "priceClass": "P14",
+      "price": "$99.00",
+      "title": "Monero full daily history",
+      "description": "Parameter-free: the full Monero daily chain history in one call, every complete UTC day since 2014-04-19, oldest first. Block headers read by Blockchain IQ block by block from public Monero nodes (no third-party data API). Columns: day, blocks, first_block, last_block, tx_count, empty_blocks, block_bytes, block_weight, avg_difficulty, hashrate_est_hs, miner_reward_xmr, protocol_version. Never sold when the newest complete day ended more than 72 hours ago (503, not charged).",
+      "returns": "{ chain, from, to, days, columns[], rows[][], source } (plus top-level count and note): each row is one day, values in the order of columns. With delivery=link: the same without rows, plus format, url (a 7-day CSV download link), expiresAt and bytes",
+      "params": {
+        "delivery": "link: a 7-day CSV download link instead of the rows inline (optional)"
+      }
+    },
+    {
+      "id": "cardano",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano",
+      "priceClass": "P6",
+      "price": "$0.03",
+      "title": "Cardano chain activity snapshot",
+      "description": "Parameter-free: Cardano in one call, counted from Blockchain IQ's own full node block by block (no third-party API): the newest complete UTC day (blocks, transactions, fees in ADA, block bytes, first and last block height), the newest seven days against the seven before them, the newest complete epoch and the epoch in progress. Complete days and epochs only. Never sold when the newest complete day ended more than 48 hours ago (503, not charged). No price data.",
+      "returns": "{ latestDay { day, blocks, ebbBlocks, transactions, feesAda, blockBytes, firstHeight, lastHeight }, last7d { from, to, blocks, transactions, feesAda, change { blocksPct, transactionsPct, feesPct } }, latestEpoch { epoch, startTime, endTime, blocks, transactions, feesAda }, inProgressEpoch { epoch, startTime, endTime }, tipHeightAtLoad, loadedAt, historyFrom, feesFrom } (plus a top-level note). A 503 means the data is stale or missing; you were not charged."
+    },
+    {
+      "id": "cardano-epochs",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/epochs",
+      "priceClass": "P6",
+      "price": "$0.03",
+      "title": "Cardano epoch history",
+      "description": "Cardano per-epoch totals counted from Blockchain IQ's own full node: blocks, transactions and fees in ADA with each epoch's start and end time, for the newest complete epochs (default 20, up to 100), oldest first, plus the number and dates of the epoch in progress. Fees start at epoch 208 (07/29/2020) and are null before it.",
+      "returns": "{ requestedEpochs, epochs, inProgress } (plus top-level count and note): epochs are { epoch, startTime, endTime, blocks, transactions, feesAda }, oldest first; inProgress is { epoch, startTime, endTime } or null",
+      "params": {
+        "last": "1-100, default 20"
+      }
+    },
+    {
+      "id": "cardano-daily-30",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/daily/30",
+      "priceClass": "P5",
+      "price": "$0.05",
+      "title": "Cardano daily history, 30 days",
+      "description": "Parameter-free: Cardano daily chain history for the newest 30 complete UTC days, counted from Blockchain IQ's own full node block by block (no third-party API): blocks, transactions, fees in ADA, block bytes and first and last block height per day, oldest first, with totals for the window. Complete days only; the day in progress is never included. Never sold when the newest complete day ended more than 48 hours ago (503, not charged). The other windows are 30, 60, 90 and 365 days.",
+      "returns": "{ from, to, requestedDays, days, totals { blocks, transactions, feesAda, blockBytes } } (plus top-level count and note): days are { day, blocks, ebbBlocks, transactions, feesAda, blockBytes, firstHeight, lastHeight }, oldest first"
+    },
+    {
+      "id": "cardano-daily-60",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/daily/60",
+      "priceClass": "P7",
+      "price": "$0.10",
+      "title": "Cardano daily history, 60 days",
+      "description": "Parameter-free: Cardano daily chain history for the newest 60 complete UTC days, counted from Blockchain IQ's own full node block by block (no third-party API): blocks, transactions, fees in ADA, block bytes and first and last block height per day, oldest first, with totals for the window. Complete days only; the day in progress is never included. Never sold when the newest complete day ended more than 48 hours ago (503, not charged). The other windows are 30, 60, 90 and 365 days.",
+      "returns": "{ from, to, requestedDays, days, totals { blocks, transactions, feesAda, blockBytes } } (plus top-level count and note): days are { day, blocks, ebbBlocks, transactions, feesAda, blockBytes, firstHeight, lastHeight }, oldest first"
+    },
+    {
+      "id": "cardano-daily-90",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/daily/90",
+      "priceClass": "P10",
+      "price": "$0.15",
+      "title": "Cardano daily history, 90 days",
+      "description": "Parameter-free: Cardano daily chain history for the newest 90 complete UTC days, counted from Blockchain IQ's own full node block by block (no third-party API): blocks, transactions, fees in ADA, block bytes and first and last block height per day, oldest first, with totals for the window. Complete days only; the day in progress is never included. Never sold when the newest complete day ended more than 48 hours ago (503, not charged). The other windows are 30, 60, 90 and 365 days.",
+      "returns": "{ from, to, requestedDays, days, totals { blocks, transactions, feesAda, blockBytes } } (plus top-level count and note): days are { day, blocks, ebbBlocks, transactions, feesAda, blockBytes, firstHeight, lastHeight }, oldest first"
+    },
+    {
+      "id": "cardano-daily-365",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/daily/365",
+      "priceClass": "P8",
+      "price": "$0.50",
+      "title": "Cardano daily history, 365 days",
+      "description": "Parameter-free: Cardano daily chain history for the newest 365 complete UTC days, counted from Blockchain IQ's own full node block by block (no third-party API): blocks, transactions, fees in ADA, block bytes and first and last block height per day, oldest first, with totals for the window. Complete days only; the day in progress is never included. Never sold when the newest complete day ended more than 48 hours ago (503, not charged). The other windows are 30, 60, 90 and 365 days.",
+      "returns": "{ from, to, requestedDays, days, totals { blocks, transactions, feesAda, blockBytes } } (plus top-level count and note): days are { day, blocks, ebbBlocks, transactions, feesAda, blockBytes, firstHeight, lastHeight }, oldest first"
+    },
+    {
+      "id": "cardano-history",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/history",
+      "priceClass": "P14",
+      "price": "$99.00",
+      "title": "Cardano full daily history",
+      "description": "Parameter-free: the full Cardano daily chain history in one call, every complete UTC day since the first block on 09/23/2017 (more than 3,300 days), counted from Blockchain IQ's own full node block by block (no third-party API): blocks, transactions, fees in ADA, block bytes and first and last block height per day, oldest first, with totals. Fees start on 07/29/2020 and are null before it. Complete days only. Never sold when the newest complete day ended more than 48 hours ago (503, not charged). The 30, 60, 90 and 365 day windows cost $0.05 to $0.50.",
+      "returns": "{ from, to, days, totals { days, blocks, transactions, feesAda, blockBytes }, feesFrom } (plus top-level count and note): days are { day, blocks, ebbBlocks, transactions, feesAda, blockBytes, firstHeight, lastHeight }, oldest first"
+    },
+    {
+      "id": "cardano-file-governance-votes",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/files/governance-votes",
+      "priceClass": "P12",
+      "price": "$19.00",
+      "title": "Cardano Governance Vote Ledger (file)",
+      "description": "Parameter-free: the whole Cardano Governance Vote Ledger as one CSV file in one call, carried as text in the JSON envelope: a line for every governance vote recorded on the Cardano chain since on-chain governance began in 2024: epoch, slot, time, block height, transaction, voter role (DRep, stake pool or constitutional committee), voter credential, governance action, vote and the voter's rationale link. Votes as submitted; no ratification status and no stake weights. Read from Blockchain IQ's own full node block by block (no third-party API). The file holds every complete record loaded when you call (more than 37,000 lines, about 11 MB on 11/23/2026), so allow for a large response. A file that cannot be read answers 503 and is not charged.",
+      "returns": "{ filename, format, header, lines, bytes, csv } (plus top-level count and note): csv is the whole file as text, the header line first; columns: epoch,slot,time_utc,block_height,tx_hash,tx_index,voter_role,voter_credential,gov_action_id,vote,rationale_url,rationale_hash"
+    },
+    {
+      "id": "cardano-file-token-mints",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/files/token-mints",
+      "priceClass": "P12",
+      "price": "$19.00",
+      "title": "Cardano Token Mint and Burn Ledger (file)",
+      "description": "Parameter-free: the whole Cardano Token Mint and Burn Ledger as one CSV file in one call, carried as text in the JSON envelope: a line for every minting policy in every epoch it was active since native tokens arrived in epoch 251 (March 2021): quantity minted, quantity burned, transactions and asset events. Complete epochs only; per policy, not per asset, with no token names. Read from Blockchain IQ's own full node block by block (no third-party API). The file holds every complete record loaded when you call (more than 400,000 lines, about 30 MB on 11/23/2026), so allow for a large response. A file that cannot be read answers 503 and is not charged.",
+      "returns": "{ filename, format, header, lines, bytes, csv } (plus top-level count and note): csv is the whole file as text, the header line first; columns: epoch,policy_id,minted,burned,transactions,asset_events"
+    },
+    {
+      "id": "cardano-file-certificates",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/files/certificates",
+      "priceClass": "P12",
+      "price": "$19.00",
+      "title": "Cardano Certificates by Day (file)",
+      "description": "Parameter-free: the whole Cardano Certificates by Day as one CSV file in one call, carried as text in the JSON envelope: the daily count of every certificate type since 07/30/2020: stake registrations, deregistrations and delegations, pool registrations and retirements, and the governance certificates added in 2024. Complete UTC days only. Read from Blockchain IQ's own full node block by block (no third-party API). The file holds every complete record loaded when you call (more than 15,000 lines, under 1 MB on 11/23/2026), so allow for a large response. A file that cannot be read answers 503 and is not charged.",
+      "returns": "{ filename, format, header, lines, bytes, csv } (plus top-level count and note): csv is the whole file as text, the header line first; columns: day,cert_type,cert_name,count"
+    },
+    {
+      "id": "cardano-bundle",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/bundle",
+      "priceClass": "P22",
+      "price": "$129.00",
+      "title": "Cardano Data Bundle (four files)",
+      "description": "Parameter-free: the Cardano Data Bundle, the same four files Stripe buyers get, as 7-day download links (a plain GET each, no payment or key): the Governance Vote Ledger, the Token Mint and Burn Ledger, Certificates by Day, and the full daily chain history, all CSV, read from Blockchain IQ's own full node (no third-party API). About 42 MB together, so the files are links rather than inline. If the links cannot be issued the call answers 503 and is not charged.",
+      "returns": "{ name, expiresAt, files } (plus top-level count and note): files are { product, url }; GET each url to download that CSV"
+    },
+    {
+      "id": "cardano-extract",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/extract",
+      "priceClass": "P14",
+      "price": "$99.00",
+      "title": "Cardano Custom Extract (one question)",
+      "description": "One stated question about Cardano chain activity, answered by Blockchain IQ from its own full node within 2 business days. Pass the question in ?question= (20 to 2000 characters; a missing one answers 400 before any payment). The call returns a private status URL (a free GET) where the answer appears. Chain activity only, no price data and no investment advice.",
+      "returns": "{ requestId, question, dueBy, statusUrl, help } (plus top-level count and note): GET statusUrl for { status, answer, answeredAt }",
+      "params": {
+        "question": "the question to answer, 20-2000 characters (required)"
+      }
+    },
+    {
+      "id": "pass-core-30-day",
+      "method": "GET",
+      "path": "/api/x402/v1/pass/core-30-day",
+      "priceClass": "P15",
+      "price": "$25.00",
+      "title": "Blockchain IQ Core 30-Day Pass",
+      "description": "Parameter-free: 30 days of Blockchain IQ Core membership for one payment, the same access the Core subscription gives on blockchainiq.co (see /pricing), without a card or auto-renewal. Returns a one-time claim code and link: redeem it signed in to blockchainiq.co (a free account is enough) within 90 days; the period starts when redeemed, and a pass of the same tier redeemed early is added to the end of the current one. A reminder email goes out 3 days before it ends. If the code cannot be issued the call answers 503 and is not charged.",
+      "returns": "{ pass, tier, days, claimUrl, claimCode, claimBy } (plus top-level count and note)"
+    },
+    {
+      "id": "pass-analyst-30-day",
+      "method": "GET",
+      "path": "/api/x402/v1/pass/analyst-30-day",
+      "priceClass": "P13",
+      "price": "$49.00",
+      "title": "Blockchain IQ Analyst 30-Day Pass",
+      "description": "Parameter-free: 30 days of Blockchain IQ Analyst membership for one payment, the same access the Analyst subscription gives on blockchainiq.co (see /pricing), without a card or auto-renewal. Returns a one-time claim code and link: redeem it signed in to blockchainiq.co (a free account is enough) within 90 days; the period starts when redeemed, and a pass of the same tier redeemed early is added to the end of the current one. A reminder email goes out 3 days before it ends. If the code cannot be issued the call answers 503 and is not charged.",
+      "returns": "{ pass, tier, days, claimUrl, claimCode, claimBy } (plus top-level count and note)"
+    },
+    {
+      "id": "pass-core-annual",
+      "method": "GET",
+      "path": "/api/x402/v1/pass/core-annual",
+      "priceClass": "P16",
+      "price": "$250.00",
+      "title": "Blockchain IQ Core Annual Pass",
+      "description": "Parameter-free: 365 days of Blockchain IQ Core membership for one payment, the same access the Core subscription gives on blockchainiq.co (see /pricing), without a card or auto-renewal. Returns a one-time claim code and link: redeem it signed in to blockchainiq.co (a free account is enough) within 90 days; the period starts when redeemed, and a pass of the same tier redeemed early is added to the end of the current one. A reminder email goes out 3 days before it ends. If the code cannot be issued the call answers 503 and is not charged.",
+      "returns": "{ pass, tier, days, claimUrl, claimCode, claimBy } (plus top-level count and note)"
+    },
+    {
+      "id": "pass-analyst-annual",
+      "method": "GET",
+      "path": "/api/x402/v1/pass/analyst-annual",
+      "priceClass": "P17",
+      "price": "$490.00",
+      "title": "Blockchain IQ Analyst Annual Pass",
+      "description": "Parameter-free: 365 days of Blockchain IQ Analyst membership for one payment, the same access the Analyst subscription gives on blockchainiq.co (see /pricing), without a card or auto-renewal. Returns a one-time claim code and link: redeem it signed in to blockchainiq.co (a free account is enough) within 90 days; the period starts when redeemed, and a pass of the same tier redeemed early is added to the end of the current one. A reminder email goes out 3 days before it ends. If the code cannot be issued the call answers 503 and is not charged.",
+      "returns": "{ pass, tier, days, claimUrl, claimCode, claimBy } (plus top-level count and note)"
+    },
+    {
+      "id": "pass-data-pro-30-day",
+      "method": "GET",
+      "path": "/api/x402/v1/pass/data-pro-30-day",
+      "priceClass": "P14",
+      "price": "$99.00",
+      "title": "Blockchain IQ Data Pro 30-Day Pass",
+      "description": "Parameter-free: 30 days of Blockchain IQ Data Pro membership for one payment, the same access the Data Pro subscription gives on blockchainiq.co (see /pricing), without a card or auto-renewal. Returns a one-time claim code and link: redeem it signed in to blockchainiq.co (a free account is enough) within 90 days; the period starts when redeemed, and a pass of the same tier redeemed early is added to the end of the current one. A reminder email goes out 3 days before it ends. If the code cannot be issued the call answers 503 and is not charged.",
+      "returns": "{ pass, tier, days, claimUrl, claimCode, claimBy } (plus top-level count and note)"
+    },
+    {
+      "id": "pass-data-pro-annual",
+      "method": "GET",
+      "path": "/api/x402/v1/pass/data-pro-annual",
+      "priceClass": "P18",
+      "price": "$990.00",
+      "title": "Blockchain IQ Data Pro Annual Pass",
+      "description": "Parameter-free: 365 days of Blockchain IQ Data Pro membership for one payment, the same access the Data Pro subscription gives on blockchainiq.co (see /pricing), without a card or auto-renewal. Returns a one-time claim code and link: redeem it signed in to blockchainiq.co (a free account is enough) within 90 days; the period starts when redeemed, and a pass of the same tier redeemed early is added to the end of the current one. A reminder email goes out 3 days before it ends. If the code cannot be issued the call answers 503 and is not charged.",
+      "returns": "{ pass, tier, days, claimUrl, claimCode, claimBy } (plus top-level count and note)"
+    },
+    {
+      "id": "agent-ops-pack",
+      "method": "GET",
+      "path": "/api/x402/v1/agent-ops-pack",
+      "priceClass": "P19",
+      "price": "$29.00",
+      "title": "Agent Ops Pack (five Claude Code skills, zip)",
+      "description": "Parameter-free: the Blockchain IQ Agent Ops Pack, the same zip sold on blockchainiq.co/agent-ops-pack, base64-encoded in the JSON body: five Claude Code skills that make an agent state only what it checked, turn routines of three or more steps into one script call, hand off long sessions, quote costs before paid work, and lint skills with a script that uses no model.",
+      "returns": "{ filename, format, encoding, bytes, base64 } (plus top-level count and note): decode base64 and save as filename"
+    },
+    {
+      "id": "cardano-certificates",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/certificates",
+      "priceClass": "P6",
+      "price": "$0.03",
+      "title": "Cardano certificates by type, 30 days",
+      "description": "Cardano certificate counts by type for the newest 30 complete UTC days, counted from Blockchain IQ's own full node block by block (no third-party API): stake registrations, deregistrations and delegations, pool registrations and retirements, vote delegations, DRep registrations, retirements and updates, and constitutional committee key changes, per day with window totals. Complete days only. Never sold when the newest day ended more than 48 hours ago (503, not charged).",
+      "returns": "{ from, to, requestedDays, days, totals { total, byType }, types } (plus top-level count and note): days are { day, total, byType { <type name>: count } }, oldest first; types lists every { code, name }"
+    },
+    {
+      "id": "cardano-token-mints",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/token-mints",
+      "priceClass": "P6",
+      "price": "$0.03",
+      "title": "Cardano native-token mints, newest complete epoch",
+      "description": "Cardano native-token minting and burning for the newest complete epoch, counted from Blockchain IQ's own full node block by block (no third-party API): how many policies minted and burned, their transactions and asset entries, and the 50 policies with the most minting or burning transactions, each with the quantity minted and burned. One complete epoch, sold only once it is fully loaded (503, not charged, otherwise). No price data.",
+      "returns": "{ epoch, startTime, endTime, totals { policies, policiesMinting, policiesBurning, policyTransactions, assetEvents }, topPolicies } (plus top-level count and note): topPolicies are { policyId, transactions, assetEvents, minted, burned }, most transactions first; minted and burned are whole-number strings"
+    },
+    {
+      "id": "cardano-governance-proposals",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/governance/proposals",
+      "priceClass": "P5",
+      "price": "$0.05",
+      "title": "Cardano governance actions",
+      "description": "Every Cardano governance action submitted on chain, newest first, read from Blockchain IQ's own full node block by block (no third-party API): treasury withdrawals with recipients and ADA requested, parameter changes, hard fork initiations, constitution and committee updates and info actions, each with its id, epoch, time, deposit, anchor and type-specific detail. As submitted: no ratification, enactment or expiry status. Never sold when the newest governance record read is more than 48 hours old (503, not charged).",
+      "returns": "{ coveredThrough, byType, proposals } (plus top-level count and note): proposals are { govActionId, txHash, actionIndex, actionType, epoch, slot, time, blockHeight, depositAda, returnAccount, anchorUrl, anchorHash, prevActionId, treasuryWithdrawalAda, detail }, newest first"
+    },
+    {
+      "id": "cardano-governance-votes",
+      "method": "GET",
+      "path": "/api/x402/v1/cardano/governance/votes",
+      "priceClass": "P5",
+      "price": "$0.05",
+      "title": "Cardano governance votes on one action",
+      "description": "Every vote on one Cardano governance action, read from Blockchain IQ's own full node block by block (no third-party API): each vote by a DRep, stake pool or constitutional committee member with its time and rationale link, plus a tally per voter role of each voter's latest vote. Pass action (a governance action id from cardano-governance-proposals); without it the newest action is used. Counts of voters, not weighted by stake; no ratification status. An id that is not on chain answers 404, not charged.",
+      "returns": "{ govActionId, proposal, coveredThrough, tally { <voter role>: { voters, yes, no, abstain } }, votes } (plus top-level count and note): votes are { txHash, voterRole, voterCredential, vote, epoch, slot, time, blockHeight, rationaleUrl, rationaleHash }, oldest first",
+      "params": {
+        "action": "governance action id, <64-character transaction hash>-<index> (- or %23 between them); default the newest action"
+      }
+    },
+    {
+      "id": "analyst-pack",
+      "method": "GET",
+      "path": "/api/x402/v1/analyst-pack",
+      "priceClass": "P9",
+      "price": "$2.00",
+      "title": "BIQ Analyst daily pack",
+      "description": "Parameter-free: one pack a day of what the Blockchain IQ Autonomous Trader reviews, scores only. Per coin (about 100, best first): total score 0-100, tier, and the eight 0-1 component scores (fundamentals, flows, on-chain, momentum, liquidity, risk, macro and geopolitics, news sentiment) with the date of the coin's research page. Plus the analyst's macro regime rating (0 risk-off to 1 risk-on) with its notes. Every section has its own last-refreshed stamp. No raw prices, volumes, flows or other provider series are included. Never sold when the score snapshot is more than 36 hours old (503, not charged).",
+      "returns": "{ packDate, builtAt, basis, sections } (plus a top-level coinCount): sections.scores is { refreshedAt, ageHours, stale, snapshotDate, scoredCoins, tiers, coins }, coins being { symbol, coinId, name, scoreRank, total (0-100), tier, components { fundamentals, flows, onchain, momentum, liquidity, risk, macroGeo, newsSentiment: each 0-1 or null when that component had no data }, researchAsOf }; sections.macro is { refreshedAt, ageHours, stale, available, rating (0-1), notes, notesWithheld, sources } (stale after 8 hours). A 503 means the score snapshot is missing, older than 36 hours or unreadable; you were not charged."
+    },
+    {
+      "id": "reports-index",
+      "method": "GET",
+      "path": "/api/x402/v1/reports",
+      "priceClass": "free",
+      "price": "free",
+      "title": "Reports for sale",
+      "description": "Free: every Blockchain IQ report sold here, with its cadence, the date of its newest edition, its price and its page.",
+      "returns": "A list of { slug, title, cadence, latestEditionDate, url, path, price } (plus a top-level count)"
+    },
+    {
+      "id": "reports-digest",
+      "method": "GET",
+      "path": "/api/x402/v1/reports/digest",
+      "priceClass": "P8",
+      "price": "$0.50",
+      "title": "Reports digest",
+      "description": "Parameter-free: the newest edition of every report sold here in one call. Since 12 Oct 2026 that is The Ripple Review only; other reports are separate resources. A report with no stored edition yet is null.",
+      "returns": "{ asOf, editions }: editions is keyed by report slug; each value is what that report's own resource returns, or null"
+    },
+    {
+      "id": "report-ripple-review",
+      "method": "GET",
+      "path": "/api/x402/v1/reports/the-ripple-review",
+      "priceClass": "P7",
+      "price": "$0.10",
+      "title": "The Ripple Review",
+      "description": "The newest weekly edition of The Ripple Review, parameter-free: XRP and the XRP Ledger in depth — price, ledger activity, RLUSD, the spot-ETF line-up with the analyst's read, and the signals pulling in both directions.",
+      "returns": "{ report, title, url, cadence, editionDate, edition, glossaryTerms }: edition is the stored edition exactly as the report page renders it"
+    },
+    {
+      "id": "report-liquidation-levels",
+      "method": "GET",
+      "path": "/api/x402/v1/reports/liquidation-levels",
+      "priceClass": "P7",
+      "price": "$0.10",
+      "title": "Liquidation Levels: Coinbase loan books",
+      "description": "Liquidation Levels, parameter-free: where Coinbase's BTC, ETH and XRP loan collateral (four Morpho Blue markets on Base) becomes liquidatable, summed by price across every borrower, from the newest daily run, plus every dated weekly note as Markdown. Market-wide aggregates only; no wallets or single positions.",
+      "returns": "{ report, title, url, cadence, editionDate, edition, glossaryTerms }: edition is { run, framing, totals, markets, notes }; each market has its liquidation levels by price bucket and the collateral at risk after a 5, 10, 20 and 30 percent fall; notes are the dated weekly notes, newest first"
+    },
+    {
+      "id": "research-index",
+      "method": "GET",
+      "path": "/api/x402/v1/research",
+      "priceClass": "free",
+      "price": "free",
+      "title": "Coin Research index",
+      "description": "Free: every Coin Research brief for sale (130+ coins), with its CoinGecko id, when its lede was last updated and its path.",
+      "returns": "A list of { slug, title, coinId, publishedAt, ledeUpdatedAt, url, path } (plus a top-level count)"
+    },
+    {
+      "id": "research-digest",
+      "method": "GET",
+      "path": "/api/x402/v1/research/digest",
+      "priceClass": "P8",
+      "price": "$0.50",
+      "title": "Chain research digest",
+      "description": "Parameter-free: the research read for all 28 tracked blockchains in one call — each chain's lede and its dated 'what the chain data shows' section, with links to the full brief and the chain's dashboard.",
+      "returns": "A list of { dashboardSlug, chain, researchSlug, title, lede, ledeUpdatedAt, chainData, researchUrl, dashboardUrl } (plus a top-level count); a chain with no research page has null research fields"
+    },
+    {
+      "id": "research",
+      "method": "GET",
+      "path": "/api/x402/v1/research/{coin}",
+      "priceClass": "P5",
+      "price": "$0.05",
+      "title": "Coin Research brief",
+      "description": "One coin's full Blockchain IQ research brief: what it is, how it has traded, who is behind it, its chain data and recent coverage, every claim with its source, as Markdown plus structured sections. By research slug (btc, eth, xrp) or CoinGecko id; the free research index lists them.",
+      "returns": "{ slug, title, kicker, url, publishedAt, ledeUpdatedAt, figuresAsOf, lede, markdown, blocks, footnotes, articles, glossaryTerms, related }: markdown is the whole piece as readable text; blocks are the structured sections (tables, charts' data, timelines) without inline SVG; glossaryTerms and related are links back to blockchainiq.co",
+      "params": {
+        "coin": "Research slug (btc, eth, xrp, sol...) or CoinGecko id (bitcoin, ethereum, ripple...); GET /api/x402/v1/research lists every one"
+      }
+    },
+    {
+      "id": "dispatch-index",
+      "method": "GET",
+      "path": "/api/x402/v1/dispatch",
+      "priceClass": "free",
+      "price": "free",
+      "title": "Dispatches for sale",
+      "description": "Free: every Blockchain IQ Dispatch sold here, newest first, with its lede, date, price and path.",
+      "returns": "A list of { slug, title, kicker, lede, publishedAt, url, path, price } (plus a top-level count)"
+    },
+    {
+      "id": "dispatch-bis-review",
+      "method": "GET",
+      "path": "/api/x402/v1/dispatch/bis-digital-money-research-review",
+      "priceClass": "P2",
+      "price": "$0.02",
+      "title": "Dispatch: What the BIS says crypto, stablecoins and CBDCs must do",
+      "description": "The Blockchain IQ Dispatch \"What the BIS says crypto, stablecoins and CBDCs must do\", parameter-free: the full piece as Markdown plus its structured sections, sources and links.",
+      "returns": "{ slug, title, kicker, url, publishedAt, ledeUpdatedAt, figuresAsOf, lede, markdown, blocks, footnotes, articles, glossaryTerms, related }: markdown is the whole piece as readable text; blocks are the structured sections (tables, charts' data, timelines) without inline SVG; glossaryTerms and related are links back to blockchainiq.co"
+    },
+    {
+      "id": "dispatch-charter-race",
+      "method": "GET",
+      "path": "/api/x402/v1/dispatch/occ-bank-charter-race",
+      "priceClass": "P2",
+      "price": "$0.02",
+      "title": "Dispatch: The Charter Race",
+      "description": "The Blockchain IQ Dispatch \"The Charter Race\", parameter-free: the full piece as Markdown plus its structured sections, sources and links.",
+      "returns": "{ slug, title, kicker, url, publishedAt, ledeUpdatedAt, figuresAsOf, lede, markdown, blocks, footnotes, articles, glossaryTerms, related }: markdown is the whole piece as readable text; blocks are the structured sections (tables, charts' data, timelines) without inline SVG; glossaryTerms and related are links back to blockchainiq.co"
+    },
+    {
+      "id": "dispatch-sec-v-ripple",
+      "method": "GET",
+      "path": "/api/x402/v1/dispatch/sec-v-ripple",
+      "priceClass": "P2",
+      "price": "$0.02",
+      "title": "Dispatch: SEC v. Ripple",
+      "description": "The Blockchain IQ Dispatch \"SEC v. Ripple\", parameter-free: the full piece as Markdown plus its structured sections, sources and links.",
+      "returns": "{ slug, title, kicker, url, publishedAt, ledeUpdatedAt, figuresAsOf, lede, markdown, blocks, footnotes, articles, glossaryTerms, related }: markdown is the whole piece as readable text; blocks are the structured sections (tables, charts' data, timelines) without inline SVG; glossaryTerms and related are links back to blockchainiq.co"
+    },
+    {
+      "id": "dispatch-governance",
+      "method": "GET",
+      "path": "/api/x402/v1/dispatch/blockchain-governance-models",
+      "priceClass": "P2",
+      "price": "$0.02",
+      "title": "Dispatch: Who's Actually in Charge? A Field Guide to Blockchain Governance",
+      "description": "The Blockchain IQ Dispatch \"Who's Actually in Charge? A Field Guide to Blockchain Governance\", parameter-free: the full piece as Markdown plus its structured sections, sources and links.",
+      "returns": "{ slug, title, kicker, url, publishedAt, ledeUpdatedAt, figuresAsOf, lede, markdown, blocks, footnotes, articles, glossaryTerms, related }: markdown is the whole piece as readable text; blocks are the structured sections (tables, charts' data, timelines) without inline SVG; glossaryTerms and related are links back to blockchainiq.co"
+    },
+    {
+      "id": "dispatch-ondo-blackrock",
+      "method": "GET",
+      "path": "/api/x402/v1/dispatch/ondo-blackrock-intelligent-portfolios",
+      "priceClass": "P2",
+      "price": "$0.02",
+      "title": "Dispatch: BlackRock Puts Three Model Portfolios on Ondo",
+      "description": "The Blockchain IQ Dispatch \"BlackRock Puts Three Model Portfolios on Ondo\", parameter-free: the full piece as Markdown plus its structured sections, sources and links.",
+      "returns": "{ slug, title, kicker, url, publishedAt, ledeUpdatedAt, figuresAsOf, lede, markdown, blocks, footnotes, articles, glossaryTerms, related }: markdown is the whole piece as readable text; blocks are the structured sections (tables, charts' data, timelines) without inline SVG; glossaryTerms and related are links back to blockchainiq.co"
+    },
+    {
+      "id": "dispatch-x402-market",
+      "method": "GET",
+      "path": "/api/x402/v1/dispatch/x402-market-november-2026",
+      "priceClass": "P2",
+      "price": "$0.02",
+      "title": "Dispatch: The x402 market in November 2026: who sells, who passes conformance, who buys",
+      "description": "The Blockchain IQ Dispatch \"The x402 market in November 2026: who sells, who passes conformance, who buys\", parameter-free: the full piece as Markdown plus its structured sections, sources and links.",
+      "returns": "{ slug, title, kicker, url, publishedAt, ledeUpdatedAt, figuresAsOf, lede, markdown, blocks, footnotes, articles, glossaryTerms, related }: markdown is the whole piece as readable text; blocks are the structured sections (tables, charts' data, timelines) without inline SVG; glossaryTerms and related are links back to blockchainiq.co"
+    },
+    {
+      "id": "glossary",
+      "method": "GET",
+      "path": "/api/x402/v1/glossary",
+      "priceClass": "P5",
+      "price": "$0.05",
+      "title": "Crypto glossary",
+      "description": "Parameter-free: the whole Blockchain IQ crypto glossary in one call — every term with its aliases, category, plain-English definition, related terms and page link.",
+      "returns": "{ title, updatedAt, url, categories, terms } (plus a top-level count): terms are { slug, term, aka, category, definition, see, url }"
+    }
+  ]
+}
